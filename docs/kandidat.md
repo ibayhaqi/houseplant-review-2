@@ -33,3 +33,4 @@ Gate: `/output/entry.txt` UTF-8, 1–199 karakter, satu baris.
 
 - Iterasi 1: kandidat 1 aktif di main.py (entrypoint, LICENSE, kandidat).
 - Iterasi 2: kandidat 4 (final) dipilih; main.py diedit dengan pesan validasi lebih jelas, README resmi dan tes ditambahkan. Hasil kritik: kandidat 4 menang atas 1–3 pada kriteria suara tanaman dan kehangatan, setara pada timing/orisinalitas, dan hemat kata tetap terjaga.
+- Iterasi 3 (perbaikan): tiga perubahan pada main.py — (1) penulisan berkas dipindah ke helper `write_entry` dengan main yang lebih ramping, (2) konstanta `MAX_CHARS` ditambahkan di tingkat modul, (3) cabang validasi kelebihan panjang kini memakai konstanta tersebut dengan pesan kesalahan baru yang tetap melaporkan panjang aktual. Baris final tidak berubah (164 karakter).
