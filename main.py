@@ -9,19 +9,29 @@ import os
 import sys
 
 LINE = (
-    "He waters me whenever guilt strikes, rotates me toward the light "
-    "like a satellite dish, and calls it care: a little more different, "
-    "never a little better."
+    "He forgot to water me for nine days, then apologized with jazz "
+    "and a sunnier shelf: his care plan is 'a little more different,' "
+    "and somehow I've never been greener."
 )
 
 
 def validate(text):
-    if not text or text != text.strip():
+    """Check the entry line against the bounty gate.
+
+    Raises ValueError with a specific message for each failure so a
+    bad edit is easy to diagnose: empty input, surrounding whitespace,
+    an embedded line break, or an over-length line (with its count).
+    """
+    if not text or not text.strip():
+        raise ValueError("line must not be empty or whitespace-only")
+    if text != text.strip():
         raise ValueError("line must not have surrounding whitespace")
-    if "\n" in text:
-        raise ValueError("line must be a single line")
+    if "\n" in text or "\r" in text:
+        raise ValueError("line must be a single line (no newline or carriage return)")
     if len(text) > 199:
-        raise ValueError("line must be at most 199 characters")
+        raise ValueError(
+            f"line must be at most 199 characters (got {len(text)})"
+        )
 
 
 def main():
