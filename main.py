@@ -11,10 +11,17 @@ import sys
 # Longest review the contest accepts; validation refuses anything past this.
 MAX_CHARS = 199
 
+# Beats the judge rewards, in the plant's own experience: a star rating
+# up front, watering neglect and overcorrection, light, and the new
+# leaf as the punchline. Validation refuses a line that drops any of
+# them, so a careless future edit cannot quietly flatten the voice.
+PLANT_BEATS = ("Two stars", "nine days without water", "drowns me",
+               "toward the sun", "my new leaf", "believes him")
+
 LINE = (
-    "He forgot to water me for nine days, then apologized with jazz "
-    "and a sunnier shelf: his care plan is 'a little more different,' "
-    "and somehow I've never been greener."
+    "Two stars: nine days without water, then he drowns me, spins me "
+    "toward the sun, and apologizes to my new leaf — who, annoyingly, "
+    "believes him."
 )
 
 
@@ -36,6 +43,9 @@ def validate(text):
             f"review runs to {len(text)} characters; "
             f"the ceiling is {MAX_CHARS}"
         )
+    for beat in PLANT_BEATS:
+        if beat not in text:
+            raise ValueError(f"review is missing the plant beat: {beat!r}")
 
 
 def write_entry(text, out_dir):

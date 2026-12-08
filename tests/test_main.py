@@ -18,15 +18,18 @@ class TestLine(unittest.TestCase):
         self.assertNotIn("\r", main.LINE)
         self.assertEqual(main.LINE, main.LINE.strip())
 
-    def test_slogan_present(self):
-        self.assertIn("a little more different", main.LINE)
+    def test_review_format_present(self):
+        # R1 opens as a star-rated performance review.
+        self.assertTrue(main.LINE.startswith("Two stars:"))
 
     def test_plant_voice_beats(self):
-        # Watering neglect, light, and greenness are plant-experienced.
-        self.assertIn("water", main.LINE)
-        self.assertIn("greener", main.LINE)
-        self.assertIn("sunnier", main.LINE)
-        self.assertIn("nine days", main.LINE)
+        # Thirst, overwatering, light, and the new leaf are all
+        # plant-experienced; the punchline lands on the leaf.
+        self.assertIn("nine days without water", main.LINE)
+        self.assertIn("drowns me", main.LINE)
+        self.assertIn("toward the sun", main.LINE)
+        self.assertIn("my new leaf", main.LINE)
+        self.assertTrue(main.LINE.endswith("believes him."))
 
     def test_validate_rejects_bad_lines(self):
         with self.assertRaises(ValueError):
@@ -37,6 +40,9 @@ class TestLine(unittest.TestCase):
             main.validate("two\nlines")
         with self.assertRaises(ValueError):
             main.validate("x" * 200)
+        with self.assertRaises(ValueError):
+            # A line that drops the plant beats flattens the voice.
+            main.validate("He is a fine caretaker and I am content.")
 
     def test_deterministic_output_mode_644(self):
         outputs = []
